@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D Sprite Baking and Playback"
+  short_description: "Bake animated 3D assets into directional 2D sprites"
+  default_prompt: "Use $bake-25d to make directional sprites and verify them in a 2D player."

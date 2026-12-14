@@ -1,0 +1,8 @@
+{
+  "directions": 1, "pitch": 15, "center": 1.42, "span": 3.8,
+  "clips": {
+    "off": {"range": [0,0], "seconds": 1, "loop": true},
+    "activate": {"range": [0,48], "seconds": 1, "loop": false, "still": 1},
+    "on": {"range": [48,96], "seconds": 1, "loop": true}
+  }
+}

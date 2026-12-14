@@ -1,0 +1,10 @@
+{
+  "pitch": 15, "center": 1.42, "span": 3.8,
+  "clips": {
+    "walk": {"range": [0,48], "seconds": 1, "loop": true, "stride": 1.76,
+             "events": [{"name": "step", "at": 0}, {"name": "step", "at": 0.5}]},
+    "idle": {"range": [48,96], "seconds": 1, "loop": true, "rate": 0.5},
+    "wave": {"range": [96,144], "seconds": 1, "loop": false, "still": 0.48,
+             "events": [{"name": "hello", "at": 0.48}]}
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D Image Studio"
+  short_description: "Generate references with Astra or AI Gateway"
+  default_prompt: "Use $images-25d to compare two image routes for a consistent character turnaround."

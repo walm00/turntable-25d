@@ -1,0 +1,58 @@
+{
+  "id": "courier",
+  "status": "example",
+  "source": "original rigid model",
+  "world": {
+    "up": "Z",
+    "front": "-Y",
+    "origin": "between soles",
+    "pitch": 15,
+    "span": 3.8,
+    "center": 1.42
+  },
+  "rights": "check before release",
+  "paidJobsAuthorized": 0,
+  "model": {
+    "method": "local Blender",
+    "rig": "rigid pivots"
+  },
+  "views": [
+    "front",
+    "profile",
+    "back",
+    "largest gesture"
+  ],
+  "clips": {
+    "walk": {
+      "range": [
+        0,
+        48
+      ],
+      "seconds": 1,
+      "loop": true,
+      "stride": 1.76
+    },
+    "wave": {
+      "range": [
+        96,
+        144
+      ],
+      "seconds": 1,
+      "loop": false,
+      "still": 0.48
+    }
+  },
+  "event": {
+    "on": "greet",
+    "play": "wave",
+    "then": "idle"
+  },
+  "tier": "medium",
+  "evidence": [
+    "sole markers sampled at 121 points per interval",
+    "heading and event playback checked in browser"
+  ],
+  "open": [
+    "device profiling"
+  ]
+}

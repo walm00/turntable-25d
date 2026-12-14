@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D Parallax and Environments"
+  short_description: "Build layered scenery and stable camera movement"
+  default_prompt: "Use $parallax-25d to create a scrolling scene with a stationary HUD and stable foot anchors."

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "turntable",
+  "version": "0.3.0",
+  "license": "MIT",
+  "description": "Design, rig and animate 3D characters and props, bake directional sprites, and integrate them into layered 2D scenes.",
+  "author": {
+    "name": "Turntable 2.5D"
+  },
+  "keywords": [
+    "animation",
+    "blender",
+    "sprites",
+    "parallax",
+    "meshy"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Turntable 2.5D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "shortDescription": "Build animated 2.5D characters and scenes",
+        "longDescription": "Design, rig and animate 3D characters and props, bake directional sprites, and integrate them into layered 2D scenes.",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Plan a directional walk cycle and a layered environment with a local Blender workflow."
+        ]
+      }
+    }
+  }
+}

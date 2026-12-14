@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turntable 2.5D · Signal Ridge</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../plugins/turntable/skills/bake-25d/scripts/player.js"></script>
+  <script defer src="../plugins/turntable/skills/parallax-25d/scripts/layers.js"></script>
+  <script defer src="media/minimum/courier/manifest.js"></script>
+  <script defer src="media/minimum/signal/manifest.js"></script>
+  <script defer src="media/medium/courier/manifest.js"></script>
+  <script defer src="media/medium/signal/manifest.js"></script>
+  <script defer src="media/best/courier/manifest.js"></script>
+  <script defer src="media/best/signal/manifest.js"></script>
+  <script defer src="landscape.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <h1><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M2 10 16 3 30 10 16 17Z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>Turntable <span>2.5D</span></h1>
+  <label class="switch"><input id="depth" type="checkbox" checked> Parallax</label>
+  <button id="pause">Pause</button>
+</header>
+<nav aria-label="Interactive examples"><span>Sprite lab</span><a href="hosts.html">Play the game</a><a href="hosts.html#app">Try app controls</a><a href="https://github.com/walm00/turntable-25d">View on GitHub</a></nav>
+<section class="stage">
+  <canvas id="world" width="1440" height="600" aria-label="Animated golden courier and a signal beacon in the mountains"></canvas>
+  <span class="tag">01 &nbsp; / &nbsp; SIGNAL RIDGE</span>
+  <span id="status" role="status"></span>
+</section>
+<section class="controls">
+  <div><h2>Action</h2><div class="group" id="actions"><button>Idle</button><button>Walk</button><button>Wave</button></div></div>
+  <div><h2>Facing <output id="angle"></output></h2><input aria-label="Facing" id="heading" type="range" min="0" max="7" value="1"></div>
+  <div><h2>Quality</h2><div class="group" id="tiers"><button>Minimum</button><button>Medium</button><button>Best</button></div></div>
+  <div><h2>Object</h2><button id="trigger">Light beacon</button></div>
+</section>
+<div class="film">
+  <div class="row"><h2 id="clip"></h2><span id="info"></span></div>
+  <canvas id="strip" width="1440" height="120" aria-label="Active sprite sheet. Select a frame to inspect it."></canvas>
+</div>
+<footer>Move the pointer across the scene to shift depth. Select a frame to pause and inspect it. <span id="budget"></span></footer>
+</main>
+</body>
+</html>

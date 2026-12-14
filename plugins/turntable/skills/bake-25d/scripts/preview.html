@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turntable · Atlas review</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1520;color:#e6eeef;font:15px system-ui;margin:0}
+main{width:min(1040px,96%);margin:24px auto}h1{font-size:23px;margin:0}b,output{color:#ffd063}
+header,.row,.foot,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.foot{justify-content:space-between;margin:16px 0}
+canvas{display:block;width:100%;border-radius:18px;background:radial-gradient(ellipse at 50% 52%,#29495b,#142433)}
+button,select{background:#1b2b3c;color:white;border:1px solid #405369;padding:10px 16px;border-radius:10px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#ffd063}
+button[aria-pressed=true],#pause{color:#141c25;background:#ffd063;border-color:#ffd063}
+nav{gap:6px;margin:16px 0}#scrub{flex:1;min-width:120px;accent-color:#ffd063}
+.foot{font:13px monospace;color:#acbdc8}#meta{color:#a7c7d0}
+@media(max-width:600px){header{gap:6px}h1{font-size:19px}nav button{padding:9px 11px}.row{gap:8px}}
+</style></head>
+<body><main>
+<header><h1>Turntable <b>2.5D</b> &nbsp; / &nbsp; Atlas review</h1><span id="meta"></span></header>
+<canvas width="1200" height="480" aria-label="All headings, synchronized at the same pose"></canvas>
+<nav aria-label="Choose a movement"></nav>
+<div class="row"><button id="pause">Pause</button><button id="again">Replay</button>
+<input id="scrub" aria-label="Frame" type="range" min="0" value="0">
+<output id="pose"></output>
+<select aria-label="Speed" id="speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option></select></div>
+<div class="foot"><span id="cue" role="status"></span><span id="status"></span></div>
+</main>
+<script id="data" type="application/json">PACK_DATA</script>
+<script src="player.js"></script>
+<script>
+const $=s=>document.querySelector(s), data=JSON.parse($("#data").textContent);
+const names=Object.keys(data.clips), first=names.includes("walk")?"walk":names[0];
+const actor=new Turntable.Actor(data,"./",first, Math.max(4,data.headings?.count||data.directions));
+const count=actor.job.directions, canvas=$("canvas"), ctx=canvas.getContext("2d");
+const cols=Math.min(4,count), rows=Math.ceil(count/cols);
+const tile=1200/cols, scale=Math.min(1.5,210/actor.job.size, tile*.7/actor.job.size);
+canvas.height=rows*300;
+$("#meta").textContent=names.length+" clips · "+count+" headings · "+actor.job.pitch+"° elevation";
+let last=0, paused=matchMedia("(prefers-reduced-motion: reduce)").matches, dirty="";
+function setPause(v){paused=v;$("#pause").textContent=v?"Play":"Pause";}
+function select(name){
+  actor.play(name);
+  for(const button of $("nav").children)button.setAttribute("aria-pressed",button.textContent===name);
+  $("#scrub").max=actor.clip.count-1;
+  $("#cue").textContent="Events · "+(actor.clip.events?.map(e=>e.name).join(" / ")||"none");
+  dirty="";
+}
+for(const name of names){
+  const button=document.createElement("button");button.textContent=name;
+  button.onclick=()=>{select(name);setPause(false);};$("nav").appendChild(button);
+}
+$("#pause").onclick=()=>{if(actor.done)select(actor.name);setPause(!paused);};
+$("#again").onclick=()=>{select(actor.name);setPause(false);};
+$("#scrub").oninput=()=>{
+  setPause(true);
+  const c=actor.clip,i=Number($("#scrub").value);
+  actor.time=c.seconds*(c.endpointTiming&&!c.loop?i/Math.max(1,c.count-1):i/c.count);
+  actor.first=false;actor.done=false;
+};
+document.addEventListener("visibilitychange",()=>{last=0;});
+function tick(now){
+  const dt=last?(now-last)/1000:0;last=now;
+  const events=actor.advance(Math.min(dt,.25)*Number($("#speed").value),{paused,catchUp:true});
+  if(actor.done)setPause(true);
+  if(events.length)$("#cue").textContent="Last cue · "+events.at(-1).name+" / frame "+(events.at(-1).frame+1);
+  const i=Turntable.frameAt(actor.clip,actor.time);
+  const views=Array.from({length:count},(_,d)=>d*360/count);
+  const key=i+":"+views.map(a=>actor.page(a).naturalWidth).join(",");
+  if(key!==dirty){
+    dirty=key;ctx.clearRect(0,0,canvas.width,canvas.height);
+    let ok=0;
+    for(const [d,a] of views.entries()){
+      const x=(d%cols+.5)*tile,y=Math.floor(d/cols)*300+225;
+      ctx.fillStyle="#08131c80";ctx.beginPath();
+      ctx.ellipse(x,y,55,55*Math.abs(Math.sin(actor.job.pitch*Math.PI/180)),0,0,2*Math.PI);ctx.fill();
+      if(actor.draw(ctx,x,y,actor.job.size*scale,a)==="ready")ok++;
+      ctx.textAlign="center";ctx.font="bold 17px monospace";ctx.fillStyle="#b6d2db";
+      ctx.fillText((data.headings?.names?.[d]?.toUpperCase()||"")+"  "+Number(a.toFixed(2))+"°",x,y+50);
+    }
+    $("#status").textContent=ok===count?"All views loaded":"Waiting for "+(count-ok)+" views";
+    $("#scrub").value=i;$("#pose").value=(i+1)+" / "+actor.clip.count;
+  }
+  requestAnimationFrame(tick);
+}
+select(first);setPause(paused);requestAnimationFrame(tick);
+</script></body></html>

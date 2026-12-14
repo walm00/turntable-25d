@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D Motion and Contacts"
+  short_description: "Animate actions and verify foot and hand contacts"
+  default_prompt: "Use $motion-25d to author a walk cycle and test its planted feet."

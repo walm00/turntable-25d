@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turntable 2.5D · Game and app controls</title>
+<link rel="stylesheet" href="style.css">
+<style>
+header a,footer a{color:var(--gold);text-decoration:none;font-weight:600}
+input,select{accent-color:var(--gold)}
+h2{font-size:13px;margin:0}
+.bar,.panel,.buttons,.headline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.headline{justify-content:space-between}
+.headline{margin:0 0 15px}
+#note{font-size:15px;color:#d6e5ec}
+.panel{padding:18px 0}
+#direction button{touch-action:none;user-select:none;min-width:86px}
+#direction button.active{border-color:var(--gold);color:var(--gold)}
+[hidden]{display:none!important}
+#timeline{width:100%}
+select{background:#1b2632;padding:10px;border:1px solid #33404d;border-radius:9px;color:white}
+#cursor{color:var(--gold);font:15px monospace}
+#progress{height:5px;background:#23384a;margin:15px 0;border-radius:6px;overflow:hidden}
+#progress div{height:100%;background:#ffcf60}
+#seek{width:100%;height:28px}
+#rate,#view{margin-left:5px}
+#readout{margin-left:auto;font:14px monospace;color:#c5d9de}
+@media(max-width:640px){.panel,.buttons,.headline,header{gap:7px}.headline{margin-bottom:10px}#note{font-size:13px}#direction button{min-width:60px}#readout{margin-left:0}select{font-size:12px;padding:8px}#progress{margin-bottom:6px}header a{font-size:12px}.panel{padding:8px 0}}
+</style>
+<script defer src="../plugins/turntable/skills/bake-25d/scripts/player.js"></script>
+<script defer src="../plugins/turntable/skills/integrate-25d/scripts/host.js"></script>
+<script defer src="../plugins/turntable/skills/parallax-25d/scripts/layers.js"></script>
+<script defer src="media/medium/courier/manifest.js"></script>
+<script defer src="media/medium/signal/manifest.js"></script>
+<script defer src="landscape.js"></script><script defer src="hosts.js"></script>
+</head>
+<body><main>
+<header><h1>Turntable <span>2.5D</span></h1><a href="index.html">Sprite lab</a>
+<div class="group"><button id="gameMode">Game</button><button id="appMode">App</button></div></header>
+<div class="headline"><h2 id="title"></h2><span id="note" role="status"></span></div>
+<div class="stage"><canvas id="world" width="1440" height="600" aria-label="Courier on Signal Ridge"></canvas>
+<span id="status" role="alert"></span></div>
+<section id="game">
+<div id="progress"><div></div></div>
+<div class="panel"><div class="buttons" id="direction"><button id="left">← Left</button><button id="right">Right →</button></div>
+<button id="wave">Wave</button><button id="pause">Pause</button><button id="reset">Reset</button><span id="readout"></span></div>
+<footer>Hold a direction or use A and D or the arrow keys. Press Space to wave. Reach the beacon to light it.</footer>
+</section>
+<section id="app" hidden>
+<div class="panel">
+<div id="timeline"><input id="seek" aria-label="Movement position" type="range" min="0" max="1000" value="0"></div>
+<button id="play">Play</button><button id="replay">Replay</button>
+<label>Angle<select id="view"><option value="45">Three-quarter</option><option value="90">Side</option><option value="0">Front</option><option value="180">Back</option></select></label>
+<label>Speed<select id="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></label>
+<output id="cursor"></output></div>
+<footer>Inspect one walk cycle. Drag the slider to pause on a pose. Changing the angle preserves the current frame.</footer>
+</section>
+</main></body></html>

@@ -1,0 +1,9 @@
+{
+  "samples": 121,
+  "pins": [
+    {"marker": "Sole.001", "range": [0,24], "floor": 0, "travel": [0,0.88,0], "tolerance": 0.008},
+    {"marker": "Sole", "range": [24,47], "floor": 0, "travel": [0,0.8433333,0], "tolerance": 0.008},
+    {"marker": "Sole", "range": [96,144], "floor": 0, "tolerance": 0.001},
+    {"marker": "Sole.001", "range": [96,144], "floor": 0, "tolerance": 0.001}
+  ]
+}

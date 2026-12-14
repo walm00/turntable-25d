@@ -1,0 +1,4 @@
+interface:
+  display_name: "Turntable 2.5D"
+  short_description: "Coordinate 3D authoring and 2D game delivery"
+  default_prompt: "Use $turntable-25d to plan and build a directional actor with a layered environment."

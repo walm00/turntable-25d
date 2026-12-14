@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D App and Game Integration"
+  short_description: "Wire sprites and video into real apps and games"
+  default_prompt: "Use $integrate-25d to connect my existing animation to game input and app controls."

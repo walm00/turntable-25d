@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meshy 3D and Animation"
+  short_description: "Model, rig and find compatible animation clips"
+  default_prompt: "Use $meshy-25d to find biped greeting animations and plan a rigged GLB export."

@@ -1,0 +1,14 @@
+{
+  "name": "turntable-tools",
+  "description": "Tools for creating 2.5D characters, animation and layered game environments.",
+  "owner": {
+    "name": "Turntable 2.5D"
+  },
+  "plugins": [
+    {
+      "name": "turntable",
+      "source": "./plugins/turntable",
+      "description": "Design, rig and animate 3D characters and props, bake directional sprites, and integrate them into layered 2D scenes."
+    }
+  ]
+}

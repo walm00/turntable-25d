@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Scene Setup"
+  short_description: "Connect Blender and inspect scenes, rigs and clips"
+  default_prompt: "Use $blender-25d to check Blender and import my GLB into a separate editable scene."

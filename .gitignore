@@ -1,0 +1,10 @@
+work/
+*.receipt.json
+*.receipt.json.pending
+__pycache__/
+*.blend[0-9]*
+.env*
+node_modules/
+*.glb
+*.blend
+.DS_Store

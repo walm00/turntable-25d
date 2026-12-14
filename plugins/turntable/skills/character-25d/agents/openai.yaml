@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D Character and Prop Design"
+  short_description: "Design consistent actors, creatures and props"
+  default_prompt: "Use $character-25d to turn a courier concept into a model-ready asset brief."

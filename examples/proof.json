@@ -1,0 +1,7 @@
+{
+  "pitch": 8, "center": 1.42, "span": 3.8, "directions": 4,
+  "clips": {
+    "neutral": {"range": [48,48], "seconds": 1, "loop": true},
+    "gesture": {"range": [120,120], "seconds": 1, "loop": true}
+  }
+}

@@ -1,0 +1,1 @@
+Rotate the approved character to a clean right-facing orthographic profile. Preserve height, ground, head proportions, exact antenna shape, palette, backpack, pose and scale. Leave both hands empty. Show one complete figure with the same neutral background and margins. No panels or labels.
