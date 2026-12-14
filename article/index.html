@@ -1,0 +1,171 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I built two games and a personal coach. I kept using the same 2.5D trick.</title>
+<meta name="description" content="The 2.5D animation workflow behind Teolands, MiniZini and my personal fitness app. Watch the clips, compare sprite budgets and try the open-source demo.">
+<link rel="canonical" href="https://walm00.github.io/turntable-25d/article/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I built two games and a personal coach. I kept using the same 2.5D trick.">
+<meta property="og:description" content="The 2.5D animation workflow behind Teolands, MiniZini and my personal fitness app. Watch the clips, compare sprite budgets and try the open-source demo.">
+<meta property="og:url" content="https://walm00.github.io/turntable-25d/article/">
+<meta property="og:site_name" content="Turntable 2.5D">
+<meta property="og:image" content="https://walm00.github.io/turntable-25d/article/signal-ridge.png">
+<meta property="og:image:alt" content="The Turntable courier and a glowing beacon on a mountain trail">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142635;background:#faf8f3;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:#10665d;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1180px;padding:0 40px;margin:auto}
+.dark,header{background:#101c29;color:#fbf9f0}
+.dark a,header a{color:#ffda8b}
+header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:19px;border-bottom:1px solid #ffffff27}
+.mark{font-weight:750;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:5px}
+.mark b{color:#ffcf74}
+.mark svg{margin-right:6px;color:#ffcf74}
+nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;font-weight:600}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.038em;line-height:1.04;font-weight:400}
+h1{font-size:clamp(38px,4.4vw,65px)}
+h2{font-size:clamp(31px,3.8vw,46px)}
+.kicker{display:block;color:#1b7569;font:700 13px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.8px;margin-bottom:16px}
+.dark .kicker{color:#8edaca}
+video{display:block;width:100%;height:auto;background:#111e2b;border-radius:12px}
+footer{margin-top:60px;font-size:14px}
+footer .wrap{flex-wrap:wrap}
+a:focus-visible,button:focus-visible{outline:3px solid #dd6637;outline-offset:3px}
+button{font:600 15px "Segoe UI",sans-serif;border-radius:7px;padding:10px 15px;background:#145f57;color:white;cursor:pointer;border:none}
+button:hover{background:#224756}
+blockquote{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:15px;padding:16px;border-left:3px solid #208278;background:#e6eeea;margin:16px 0}
+@media(max-width:720px){.wrap{padding-inline:19px}
+header .wrap{align-items:flex-start;flex-direction:column;gap:7px;padding-block:12px}
+nav{gap:16px;font-size:14px}
+.mark{font-size:18px}
+}
+.transport{display:flex;align-items:center;gap:12px;padding:8px 12px;color:#c5d6e5;background:#101c29;border-radius:0 0 12px 12px}
+.transport button{width:55px;flex-shrink:0;border:none;color:#ffd47d;background:#243446;padding:6px 0;font-size:14px}
+.transport input{min-width:0;width:100%;accent-color:#ffce73}
+.transport span{font:13px Consolas,monospace;white-space:nowrap}
+video.enhanced{border-radius:12px 12px 0 0;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5%;padding-block:46px}
+.hero p{margin:24px 0 0;font:italic 24px/1.38 Georgia,serif;color:#f8ce83}
+.hero figure{border:1px solid #ffffff28;border-radius:14px;overflow:hidden}
+.hero video{aspect-ratio:1}
+.story{max-width:752px;padding:28px 24px;margin:auto}
+.story p{font:21px/1.63 Georgia,serif;margin:20px 0}
+.story h2{margin:56px 0 20px}
+.story figure{margin:30px -5% 8px}
+.story .note{font:16px/1.5 "Segoe UI",sans-serif;color:#44616a;margin:12px 0 28px}
+.note em{font-style:normal}
+.n{display:block;color:#116f62;font:700 14px/1 Consolas,monospace;letter-spacing:1.6px;margin-bottom:12px}
+.story .aside{border-left:3px solid #e3aa50;padding-left:17px;font:18px/1.55 "Segoe UI",sans-serif}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:15px;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #cdd7d5;padding:11px 9px}
+td:first-child,th:first-child{text-align:left}
+th{background:#142635;color:#fff}
+tbody tr:nth-child(2){background:#e3efea}
+footer{margin-top:20px}
+@media(max-width:820px){.story figure{margin-inline:0}
+}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-block:28px;gap:27px}
+.hero p{font-size:21px}
+.hero figure{max-width:480px}
+.story{padding:10px 19px}
+.story p{font-size:19px}
+.story h2{margin-top:42px}
+td,th{font-size:12px;padding:8px 3px}
+.story .note{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="mark"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M2 10 16 3 30 10 16 17Z"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>Turntable <b>2.5D</b></div><nav><a href="https://walm00.github.io/turntable-25d/demo/">Live demo ↗</a><a href="https://walm00.github.io/turntable-25d/showcase/">Gallery ↗</a><a href="https://github.com/walm00/turntable-25d">GitHub ↗</a></nav></div>
+</header>
+<main><div class="dark"><div class="wrap hero"><div><span class="kicker">Field notes &nbsp; / &nbsp; Animation</span>
+<h1>I built two games and a personal coach. I kept using the same 2.5D trick.</h1><p>My first thought was “That actually looks like me.” My second was “Are my hands moving?”</p></div>
+<figure><video src="turntable.mp4" preload="auto" muted playsinline controls aria-label="29-second captioned overview of MiniZini, Teolands, Personal Coach and the Turntable demo"></video></figure></div></div>
+<article class="story">
+<p class="">I’d used a photo of myself to make an avatar for my fitness app, and now a little 3D version of me was doing bench dips. The face was close enough. The hands were a harder sell. Even a small slide on the bench could make the movement look weightless.</p>
+<p class="">I was on my third project by then, and I realised I’d reached for the same animation trick in all three. The first time it was for a tiny unit walking across a map. The second time it was for a tortoise carrying a city on his back.</p>
+<p class="">I wanted the depth of a 3D character and the simplicity of drawing a picture on a 2D screen. So I made the movement in 3D, rendered the views people could actually use, and let the app <strong>pick the right picture for what just happened.</strong></p>
+<p class="aside"><a href="https://walm00.github.io/turntable-25d/showcase/">Watch the three animations together</a> or <a href="https://github.com/walm00/turntable-25d">open Turntable 2.5D on GitHub</a>.</p>
+<h2><span class="n">01 &nbsp; /</span>The unit that had to turn mid-step</h2>
+<p class=""><a href="https://teolands.com/">Teolands</a> is a real-time strategy game where you lead a country on a world map, trading with neighbours, making alliances and deciding when to go to war.</p>
+<p class="">Imagine a unit walking east. Its left foot has just hit the ground. You change its destination and it turns north. Which foot should be on the ground now?</p>
+<figure><video muted playsinline loop controls preload="metadata" width="788" height="446" aria-label="A Teolands unit walks in eight directions, shown at three camera tilts." src="../showcase/teolands.mp4"></video></figure>
+<p class="note"><em>Follow one foot across the three views. The highlighted thumbnail below shows which direction you’re looking at.</em></p>
+<p class="">I took a walk cycle from Meshy and used Three.js and WebGL to render it from eight directions. Each direction got a row of 16 pictures on a sprite sheet. That’s 128 pictures for one walk at one camera tilt.</p>
+<p class="">The nice thing about that grid is that you can change one thing at a time. If the foot has just landed in column six, I can switch from the east row to the north row and stay in column six. That only works because I rendered every row at the same points in the stride.</p>
+<p class="">Then there’s speed. A unit covering half as much ground should get half as far through the walk. So the game uses distance travelled to choose the column. PixiJS draws the result.</p>
+<p class="">There’s a little trap here if you try this yourself. Tilt the camera and a step towards the top of the screen looks shorter than a step to the right. Count the distance the unit moved on the map. Count pixels on the screen and you might find it skating north.</p>
+<p class=""><a href="https://demo.teolands.com/">Play the browser demo</a> if you’d like to see the scale of the map those little feet have to cross.</p>
+<h2><span class="n">02 &nbsp; /</span>A wrong answer lasts twelve frames</h2>
+<p class=""><a href="https://minizini.lv/">MiniZini</a> is a Latvian learning app where kids in grades 1–4 earn screen time by practising maths.</p>
+<p class="">In its Zinnora game, there’s a tortoise named Sarraks. He has an entire city on his shell. I wanted him to notice when a child got an answer wrong.</p>
+<figure><video muted playsinline loop controls preload="metadata" width="788" height="446" aria-label="Sarraks ducks into his shell on a wrong answer and the city lights up when the round is won." src="../showcase/minizini.mp4"></video></figure>
+<p class="note"><em>The bit I’d watch is just after the flinch. Look at the rooftops as Sarraks goes back to swaying.</em></p>
+<p class="">I animated the reaction in Blender. It takes one second, or twelve frames at the speed we play it. He tucks his head in, the buildings shake, and then he goes back to his usual gentle sway.</p>
+<p class="">That last part took some thought. A tiny jump in the tortoise is a much bigger jump at the top of the tallest building.</p>
+<p class="">I matched the end of the flinch to the pose one second into the idle loop. Count from zero and the game plays frames 0 through 11 of the reaction, then picks up the idle loop at frame 12. The rooftops keep moving.</p>
+<p class="">Winning gets its own sequence. Light spreads across the shell, reaches the buildings and settles into a glow. It’s my favourite part of the clip.</p>
+<h2><span class="n">03 &nbsp; /</span>And yes, that’s me</h2>
+<p class="">Personal Coach is a fitness app I built for myself so I could slow down an exercise and study the same rep from different angles.</p>
+<figure><video muted playsinline loop controls preload="metadata" width="788" height="446" aria-label="My avatar performs a bench dip in a three-quarter view and in profile at the same time." src="../showcase/coach.mp4"></video></figure>
+<p class="note"><em>Watch the elbows once. On the next loop, keep your eye on the hand nearest the camera.</em></p>
+<p class="">Meshy gave me a model and a rig from my photo. I worked on the movement in Blender. For the dip I checked the positions of both hands and both feet throughout the rep. Then I watched both views. A wrist can stay exactly where you put it while the palm goes straight through the bench.</p>
+<p class="">One rep lasts three seconds. I wanted to pause at the bottom, switch to the side and see where my elbows were. Two synchronized renders were enough.</p>
+<p class="">That was my Teolands sprite sheet again. Change the row. Keep the column.</p>
+<h2><span class="n">04 &nbsp; /</span>How many pictures does one courier need?</h2>
+<p class="">By the third project I had a better first question. <strong>What should someone be able to change halfway through the movement?</strong></p>
+<p class="">If the answer is “just the angle”, I can try two views. If a character can walk anywhere, I’ll try eight directions. If the player can orbit freely and get close, I’ll price out real-time 3D before I spend a weekend rendering pictures.</p>
+<p class="">I built a small courier to make the trade-off easy to see. You can <a href="https://walm00.github.io/turntable-25d/demo/">try all three versions in Signal Ridge</a>. Each one has a walk, an idle loop and a wave.</p>
+<figure><video muted playsinline loop controls preload="metadata" width="1080" height="450" aria-label="A courier turns and waves by a beacon while layers of mountains and grass move behind it." poster="signal-ridge.png" src="ridge.mp4"></video></figure>
+<p class="note"><em>Try Walk with parallax on, then off. The mountains move at a tenth of the ground speed. The nearest grass moves at 1.4 times that speed. Same courier, same walk.</em></p>
+<div class="scroll"><table><thead><tr><th>Courier</th><th>Directions</th><th>Pictures</th><th>WebP files</th><th>All sheets decoded</th></tr></thead><tbody><tr><td>Minimum</td><td>4</td><td>80</td><td>0.20 MiB</td><td>5.32 MiB</td></tr><tr><td>Medium</td><td>8</td><td>240</td><td>1.00 MiB</td><td>35.17 MiB</td></tr><tr><td>Best</td><td>16</td><td>960</td><td>5.71 MiB</td><td>247.56 MiB</td></tr></tbody></table></div>
+<p class="">The last column is an estimate at four bytes per pixel, including padding and blank cells, if you decoded every sheet at once. The demo can load individual sheets. At the highest setting the biggest single sheet is 6.19 MiB.</p>
+<p class="">I’d happily spend 5.71 MiB on a download. I’d think twice about keeping nearly 248 MiB of pictures in memory for one little guy with a backpack.</p>
+<h2><span class="n">05 &nbsp; /</span>Try the same walk with two sets of controls</h2>
+<p class="">I pulled the parts I kept rebuilding into <a href="https://github.com/walm00/turntable-25d">Turntable 2.5D</a>. It’s an open-source toolkit with nine skills for Codex and Claude Code. I used Codex to help build it. You can start with your own art, use Meshy for a model and rig, edit a move in Blender, or skip straight to wiring a sprite into your game.</p>
+<p class="">The quickest way to see what I mean is to <a href="https://walm00.github.io/turntable-25d/demo/hosts.html">walk the courier to the beacon</a>. Then <a href="https://walm00.github.io/turntable-25d/demo/hosts.html#app">open the app controls</a>, drag the slider halfway across and switch from Front to Side. Watch the frame number.</p>
+<p class="">The three projects came first. Their <a href="https://walm00.github.io/turntable-25d/showcase/">gallery clips</a> are there to show the work. The courier, beacon and original demo artwork are yours to reuse under CC0. The code is MIT licensed.</p>
+<p class="">If I were starting a fourth project tomorrow, I’d render eight pictures first. Four directions, one neutral pose and one awkward extreme. I’d put them on the smallest screen I expected anyone to use.</p>
+<p class="">And if the character was leaning on anything, I’d check the hands.</p>
+</article>
+</main>
+<footer class="dark"><div class="wrap"><span>Turntable 2.5D</span><a href="https://walm00.github.io/turntable-25d/showcase/">Explore the animation gallery ↗</a><a href="https://github.com/walm00/turntable-25d">Get the toolkit on GitHub ↗</a></div></footer>
+<script>
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), clips=document.querySelectorAll('video'), played=new WeakSet();
+const ob=new IntersectionObserver(events=>{for(const {target:v,intersectionRatio:f} of events){
+if(f<.08)v.pause();
+if(!motion.matches&&f>.55&&!played.has(v)){played.add(v);v.play().catch(()=>{});}
+}}, {threshold:[0,.08,.56]});
+clips.forEach(v=>{
+const bar=document.createElement('div');
+bar.className='transport';
+bar.innerHTML='<button type="button">Play</button><input type="range" min="0" max="1" value="0" step="0.01"><span></span>';
+const [btn,seek,clock]=bar.children;
+v.after(bar);
+function refresh(){
+  btn.textContent=v.paused?'Play':'Pause';
+  btn.setAttribute('aria-label',btn.textContent+' '+v.getAttribute('aria-label'));
+  if(!Number.isFinite(v.duration))return;
+  seek.max=v.duration;seek.value=v.currentTime;
+  clock.textContent=v.currentTime.toFixed(1)+' / '+v.duration.toFixed(1)+' s';
+}
+seek.setAttribute('aria-label','Position in seconds for '+v.getAttribute('aria-label'));
+seek.oninput=()=>{const t=Number(seek.value);played.add(v);v.pause();v.currentTime=t};
+for(const name of ['loadedmetadata','play','pause','timeupdate','seeked','ended'])v.addEventListener(name,refresh);
+btn.onclick=()=>{if(v.paused){v.play().catch(()=>{v.controls=true})}else v.pause()};
+v.onclick=()=>{if(!v.controls)btn.click()};
+v.controls=false;v.classList.add('enhanced');refresh();
+ob.observe(v);v.addEventListener("play",()=>played.add(v))});
+motion.addEventListener("change",()=>{if(motion.matches)clips.forEach(v=>v.pause())});
+</script>
+</body></html>

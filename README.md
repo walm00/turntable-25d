@@ -6,7 +6,7 @@ I built a strategy game, a kids’ learning app and a personal health coach. By 
 
 I put the workflow into **Turntable 2.5D**, a toolkit you can use from the command line or as a plugin for Claude Code and Codex.
 
-**[Try the live demo](https://walm00.github.io/turntable-25d/demo/)** · [Watch the three projects](https://walm00.github.io/turntable-25d/showcase/) · [Download the toolkit or plugin](https://github.com/walm00/turntable-25d/releases/latest)
+**[Try the live demo](https://walm00.github.io/turntable-25d/demo/)** · [Read the story](https://walm00.github.io/turntable-25d/article/) · [Watch the three projects](https://walm00.github.io/turntable-25d/showcase/) · [Download the toolkit or plugin](https://github.com/walm00/turntable-25d/releases/latest)
 
 ![A courier walks along a mountain trail, turns and waves as a beacon lights up](docs/ridge.gif)
 
@@ -22,18 +22,20 @@ Now try the same walk with two different sets of controls. In [the game](https:/
 
 ## The three projects behind Turntable
 
+[I built two games and a personal coach. I kept using the same 2.5D trick.](https://walm00.github.io/turntable-25d/article/) The article walks through the animations below, from keeping a foot planted during a turn to choosing how many frames to render.
+
 | [MiniZini](https://minizini.lv/) | [Teolands](https://teolands.com/) | Personal Coach |
 | :---: | :---: | :---: |
 | [![Sarraks flinches and his city lights up](https://walm00.github.io/turntable-25d/showcase/minizini.gif)](https://minizini.lv/) | [![One unit walks in eight directions from three camera angles](https://walm00.github.io/turntable-25d/showcase/teolands.gif)](https://teolands.com/) | ![My avatar does a bench dip from two synchronized views](https://walm00.github.io/turntable-25d/showcase/coach.gif) |
 | A wrong answer and a win | Eight directions, one walk | Two views of the same rep |
 
-[Watch the larger clips and pause on a frame](https://walm00.github.io/turntable-25d/showcase/). I made these animations before I put the toolkit together. The previews are for viewing only and are excluded from the MIT and CC0 licenses.
+[Watch the larger clips and pause on a frame](https://walm00.github.io/turntable-25d/showcase/). I made these animations before I put the toolkit together. The project previews and the article’s compilation video are for viewing only and are excluded from the MIT and CC0 licenses.
 
-In **[MiniZini](https://minizini.lv/)**, a tortoise named Sarraks carries a city on his back. When a child gets an answer wrong, he pulls his head into his shell and the city rattles. A second later he’s back in his idle loop. Win the round and the whole city lights up. I animated those reactions in Blender and let the game trigger them.
+**[MiniZini](https://minizini.lv/)** is a Latvian learning app where kids in grades 1–4 earn screen time by practising maths. In its Zinnora game, a tortoise named Sarraks carries a city on his back. Get an answer wrong and he ducks into his shell. Win the round and the city lights up. I animated both reactions in Blender and let the game trigger them.
 
-**[Teolands](https://teolands.com/)** needed army units that could turn halfway through a step. I used Three.js to render a Meshy walk cycle from eight directions. Each direction got a row of 16 frames. PixiJS picks the row from the unit’s heading and the frame from how far it’s traveled. Slow the unit down and its feet slow down with it. [Play the free browser demo](https://demo.teolands.com/).
+**[Teolands](https://teolands.com/)** is a real-time strategy game where you lead a country on a world map and decide who to trade with, ally with or fight. I needed units to turn halfway through a step. I used Three.js to render a Meshy walk cycle from eight directions, with 16 frames per row. PixiJS picks the row from the unit’s heading and the frame from how far it’s traveled. [Play the free browser demo](https://demo.teolands.com/).
 
-**For my personal health coach**, I made an avatar from a photo of myself. Meshy gave me a model and a rig. Getting my hands to stay on the bench through a dip took some work in Blender. For that exercise, two synchronized videos were enough. I could pause the rep, change angles and see exactly where my elbows were.
+**Personal Coach** is a fitness app I built for myself so I can pause an exercise and study the same movement from different angles. I made the avatar from a photo of myself. Meshy gave me a model and a rig. Keeping my hands on the bench through a dip took some work in Blender. Two synchronized videos let me check my elbows in a three-quarter view and in profile.
 
 That’s the question I’d ask before rendering anything for your project. **What does the person holding the controls need to be able to change?** The [renderer guide](plugins/turntable/skills/integrate-25d/references/rendering.md) walks through the choices.
 
