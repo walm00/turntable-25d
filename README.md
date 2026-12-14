@@ -6,7 +6,7 @@ I built a strategy game, a kids’ learning app and a personal health coach. By 
 
 I put the workflow into **Turntable 2.5D**, a toolkit you can use from the command line or as a plugin for Claude Code and Codex.
 
-**[Try the live demo](https://walm00.github.io/turntable-25d/demo/)** · [Play the game](https://walm00.github.io/turntable-25d/demo/hosts.html) · [Try the app controls](https://walm00.github.io/turntable-25d/demo/hosts.html#app) · [Download the toolkit or plugin](https://github.com/walm00/turntable-25d/releases/latest)
+**[Try the live demo](https://walm00.github.io/turntable-25d/demo/)** · [Watch the three projects](https://walm00.github.io/turntable-25d/showcase/) · [Download the toolkit or plugin](https://github.com/walm00/turntable-25d/releases/latest)
 
 ![A courier walks along a mountain trail, turns and waves as a beacon lights up](docs/ridge.gif)
 
@@ -20,6 +20,23 @@ Open [Signal Ridge](https://walm00.github.io/turntable-25d/demo/) in your browse
 
 Now try the same walk with two different sets of controls. In [the game](https://walm00.github.io/turntable-25d/demo/hosts.html), hold **Right** to reach the beacon. In [the app](https://walm00.github.io/turntable-25d/demo/hosts.html#app), pause halfway through a step and switch from the front to the side. The pose stays put. Both examples also run offline from `demo/hosts.html`.
 
+## The three projects behind Turntable
+
+| [MiniZini](https://minizini.lv/) | [Teolands](https://teolands.com/) | Personal Coach |
+| :---: | :---: | :---: |
+| [![Sarraks flinches and his city lights up](https://walm00.github.io/turntable-25d/showcase/minizini.gif)](https://minizini.lv/) | [![One unit walks in eight directions from three camera angles](https://walm00.github.io/turntable-25d/showcase/teolands.gif)](https://teolands.com/) | ![My avatar does a bench dip from two synchronized views](https://walm00.github.io/turntable-25d/showcase/coach.gif) |
+| A wrong answer and a win | Eight directions, one walk | Two views of the same rep |
+
+[Watch the larger clips and pause on a frame](https://walm00.github.io/turntable-25d/showcase/). I made these animations before I put the toolkit together. The previews are for viewing only and are excluded from the MIT and CC0 licenses.
+
+In **[MiniZini](https://minizini.lv/)**, a tortoise named Sarraks carries a city on his back. When a child gets an answer wrong, he pulls his head into his shell and the city rattles. A second later he’s back in his idle loop. Win the round and the whole city lights up. I animated those reactions in Blender and let the game trigger them.
+
+**[Teolands](https://teolands.com/)** needed army units that could turn halfway through a step. I used Three.js to render a Meshy walk cycle from eight directions. Each direction got a row of 16 frames. PixiJS picks the row from the unit’s heading and the frame from how far it’s traveled. Slow the unit down and its feet slow down with it. [Play the free browser demo](https://demo.teolands.com/).
+
+**For my personal health coach**, I made an avatar from a photo of myself. Meshy gave me a model and a rig. Getting my hands to stay on the bench through a dip took some work in Blender. For that exercise, two synchronized videos were enough. I could pause the rep, change angles and see exactly where my elbows were.
+
+That’s the question I’d ask before rendering anything for your project. **What does the person holding the controls need to be able to change?** The [renderer guide](plugins/turntable/skills/integrate-25d/references/rendering.md) walks through the choices.
+
 ## See all eight angles at once
 
 Run this from the full toolkit with Node, then open `work/angles/preview.html`. Scrub through the walk and watch the footstep cues. You can also point the command at a bake25d v1 `pack.json`. The output includes a TexturePacker-style JSON file for each unchanged image page. The last number is an optional decoded memory limit in MiB.
@@ -30,19 +47,9 @@ node plugins/turntable/skills/bake-25d/scripts/atlas.cjs demo/media/medium/couri
 
 The [angle and connector guide](plugins/turntable/skills/bake-25d/references/angles.md) explains why a diagonal walk can slide, when to mirror a view, how to interrupt a gesture and how to attach an effect to the frame that shows it.
 
-## How I ended up here
-
-**Teolands** needed army units that could turn halfway through a step. I used Three.js to render a Meshy walk cycle from eight directions. Each direction got a row of 16 frames. PixiJS picks the row from the unit’s heading and the frame from how far it’s traveled. Slow the unit down and its feet slow down with it.
-
-**MiniZini** needed a tortoise with a city on his back. His name is Sarraks. When a child gets an answer wrong, he pulls his head into his shell and the city rattles. A second later he’s back in his idle loop. Win the round and the whole city lights up. I animated those reactions in Blender and let the game trigger them.
-
-**For my personal health coach**, I made an avatar from a photo of myself. Meshy gave me a model and a rig. Getting my hands to stay on the bench through a dip took some work in Blender. For that exercise, two synchronized videos were enough. I could pause the rep, change angles and see exactly where my elbows were.
-
-That’s the question I’d ask before rendering anything for your project. **What does the person holding the controls need to be able to change?** The [renderer guide](plugins/turntable/skills/integrate-25d/references/rendering.md) walks through the choices.
-
 ## What you can build with it
 
-The courier and beacon are original examples you can take apart and reuse. The three projects above inspired the toolkit. Their artwork stays with those projects.
+The courier and beacon are original examples you can take apart and reuse. The game and Coach source assets stay with their respective projects.
 
 - **Make an asset.** Start with [the editable courier and beacon](examples/studio.py), bring your own rig or use the [optional Meshy workflow](plugins/turntable/skills/meshy-25d/references/api.md).
 - **Check the motion.** [Test a planted foot or a moving grip](plugins/turntable/skills/motion-25d/references/poses.md), then [bake and pack the frames](plugins/turntable/skills/bake-25d/references/build.md).

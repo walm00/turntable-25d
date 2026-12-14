@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three projects behind Turntable 2.5D</title>
+<meta name="description" content="Watch MiniZini’s city on a shell, a Teolands unit walking in eight directions, and a personal exercise study from two angles.">
+<link rel="stylesheet" href="../demo/style.css">
+<style>
+body{background:radial-gradient(ellipse at 68% 0%,#17283a,transparent 52rem),#0d131a}
+header{border-bottom:1px solid #ffffff1f;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.7px;color:inherit;margin-right:auto;display:flex;align-items:center}
+.brand span{margin-left:6px;color:var(--gold)}
+a{color:var(--gold);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+h1{display:block;font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.048em;margin:40px 0 16px}
+.intro,p{color:#c1cfdb;font-size:17px;line-height:1.55;max-width:740px}
+.intro{margin:0 0 28px}
+article{display:grid;grid-template-columns:1.75fr 1fr;gap:5%;align-items:center;padding:36px 0;border-top:1px solid #ffffff1f}
+article+article{--accent:var(--gold)}
+article:first-of-type{--accent:#94e0d9}
+article:last-of-type{--accent:#ffb698}
+video{display:block;aspect-ratio:788/446;width:100%;border-radius:16px;background:#142332}
+.player{min-width:0}
+.transport{display:flex;align-items:center;gap:14px;padding-top:12px}
+.transport button{width:78px;min-height:34px;padding:0}
+.transport input{min-width:0;flex:1;accent-color:var(--accent)}
+.transport output{font:13px monospace;color:#c1cfdb}
+h2{font-size:13px;font-weight:700;color:var(--accent);line-height:1.6}
+h3{font-size:clamp(26px,3vw,39px);line-height:1.08;letter-spacing:-.04em;margin:14px 0}
+.links{display:flex;gap:10px 24px;flex-wrap:wrap}
+.links a{color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:3px}
+.links a:hover{text-decoration:none;color:white}
+footer{line-height:1.6;border-top:1px solid #ffffff1f;padding-top:22px}
+@media(max-width:800px){article{grid-template-columns:1fr;gap:18px;padding:26px 0}article p,.intro{font-size:16px}header{font-size:13px}.brand{font-size:18px}h1{margin-top:24px}h3{margin:6px 0}p{margin:10px 0 16px}}
+</style>
+</head>
+<body><main>
+<header>
+<a class="brand" href="../demo/"><svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M2 10 16 3 30 10 16 17Z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>Turntable <span>2.5D</span></a>
+<a href="../demo/">Sprite lab</a><a href="https://github.com/walm00/turntable-25d">GitHub ↗</a>
+</header>
+<h1>Three projects behind Turntable</h1>
+<p class="intro">I kept coming back to the same trick. Animate once in 3D, then give the player control over a handful of 2D views. Here’s what that looked like in my games and my personal coach.</p>
+<article id="minizini">
+<video muted playsinline loop controls preload="metadata" src="minizini.mp4" aria-label="Sarraks flinches on a wrong answer, then the city lights up on victory" aria-describedby="m"></video>
+<div>
+<h2>01 &nbsp; / &nbsp; MiniZini · Zinnora</h2>
+<h3>A city on a shell</h3>
+<p id="m">Give a wrong answer and Sarraks ducks into his shell. A second later he’s back to his gentle sway. Win the round and the light spreads all the way up to the rooftops.</p>
+<p>I animated each reaction in Blender. The game picks the clip when the answer comes in.</p>
+<div class="links"><a href="https://minizini.lv/">Visit MiniZini ↗</a></div>
+</div></article>
+<article id="teolands">
+<video muted playsinline loop controls preload="metadata" src="teolands.mp4" aria-label="One walking unit shown from three camera tilts and eight directions" aria-describedby="t"></video>
+<div>
+<h2>02 &nbsp; / &nbsp; Teolands</h2>
+<h3>One step, eight ways</h3>
+<p id="t">Watch the same foot hit the ground in all three views. I rendered a Meshy walk cycle with Three.js, sixteen frames per direction.</p>
+<p>In the game, PixiJS picks a frame based on distance traveled. A unit can turn mid-step without restarting the walk.</p>
+<div class="links"><a href="https://teolands.com/">Visit Teolands ↗</a><a href="https://demo.teolands.com/">Play the free demo ↗</a></div>
+</div></article>
+<article>
+<video muted playsinline loop controls preload="metadata" src="coach.mp4" aria-label="Two synchronized views of a bench dip" aria-describedby="c"></video>
+<div>
+<h2>03 &nbsp; / &nbsp; Personal Coach</h2>
+<h3>That’s me on the bench</h3>
+<p id="c">I started with a photo of myself. Meshy gave me a model and a rig. The tricky part in Blender was keeping both hands planted on the bench throughout the dip.</p>
+<p>Pause at the bottom of the rep. Both views show the same moment, so you can check the hands and elbows together.</p>
+</div></article>
+<footer>These clips show animations from the original projects in a comparison layout. All rights reserved for the gallery media. The reusable demo art is in Signal Ridge.<a href="../demo/">Try Signal Ridge →</a></footer>
+</main>
+<script>
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const videos = document.querySelectorAll("video");
+const auto = new WeakSet();
+const observer = new IntersectionObserver(entries => {
+  for (const {target, intersectionRatio} of entries) {
+    if (intersectionRatio === 0) target.pause();
+    if (intersectionRatio >= 0.5 && !motion.matches && auto.has(target))
+      target.play().catch(() => { target.controls = true; });
+  }
+}, {threshold:[0,0.5]});
+for (const video of videos) {
+  const player = document.createElement("div");
+  player.className = "player";
+  video.before(player);
+  player.append(video);
+  const bar = document.createElement("div");
+  bar.className = "transport";
+  bar.innerHTML = '<button type="button">Play</button><input type="range" min="0" max="1" step="0.01" value="0"><output aria-live="off"></output>';
+  player.append(bar);
+  const [toggle, seek, time] = bar.children;
+  const project = player.parentNode.querySelector("h2").textContent.split("/")[1].trim();
+  seek.setAttribute("aria-label", project + " playback position in seconds");
+  function refresh() {
+    toggle.textContent = video.paused ? "Play" : "Pause";
+    toggle.setAttribute("aria-label", toggle.textContent + " " + project);
+    if (!Number.isFinite(video.duration)) return;
+    seek.max = video.duration;
+    seek.value = video.currentTime;
+    time.textContent = video.currentTime.toFixed(1) + " / " + video.duration.toFixed(1) + "s";
+  }
+  function pause() {
+    auto.delete(video);
+    video.pause();
+  }
+  toggle.onclick = () => {
+    if (!video.paused) return pause();
+    auto.add(video);
+    video.play().catch(() => { video.controls = true; });
+  };
+  video.onclick = () => { if (!video.controls) toggle.click(); };
+  seek.oninput = () => {
+    const position = Number(seek.value);
+    pause();
+    video.currentTime = position;
+  };
+  for (const event of ["loadedmetadata","timeupdate","play","pause","seeked"])
+    video.addEventListener(event, refresh);
+  video.controls = false;
+  refresh();
+  auto.add(video);
+  observer.observe(video);
+}
+motion.addEventListener("change", () => {
+  if (motion.matches) for (const video of videos) video.pause();
+});
+</script>
+</body></html>
